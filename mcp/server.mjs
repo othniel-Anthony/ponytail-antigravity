@@ -43,6 +43,10 @@ function findAgyPath() {
       // WinGet packages dir missing or unreadable.
     }
   }
+  if (process.platform !== 'win32') {
+    const localBin = path.join(os.homedir(), '.local', 'bin', exe);
+    if (fs.existsSync(localBin)) return localBin;
+  }
   return null;
 }
 

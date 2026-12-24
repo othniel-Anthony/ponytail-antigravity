@@ -19,11 +19,16 @@ Adds a side-pane MCP panel, a companion `ponytail-panel` skill, and lightweight 
 - **Node.js** (runs the MCP server and hooks)
 - **Upstream Ponytail plugin** (provides `rules/AGENTS.md` and `/ponytail*` skills)
 - **Optional: Antigravity CLI (`agy`)** signed in with a user plan login (for remaining quota bars)
-  - Windows: `winget install --id Google.AntigravityCLI -e`
-  - Works out of the box if `agy` is on `PATH` or installed via WinGet. Not supported when authenticated with a raw Gemini API key.
+  - Windows: `winget install --id Google.AntigravityCLI -e` (or `irm https://antigravity.google/cli/install.ps1 | iex`)
+  - macOS / Linux: `curl -fsSL https://antigravity.google/cli/install.sh | bash`
+  - Works out of the box if `agy` is on `PATH`, installed via WinGet (Windows), or in `~/.local/bin/agy` (macOS/Linux). Not supported when authenticated with a raw Gemini API key.
 
 ## Install
 
+### Guided setup via skill
+If you already have the `ponytail-panel` skill loaded, ask your agent to *"set up ponytail panel and install everything"* — it will check what's missing, ask you to confirm once, install upstream `ponytail`, this plugin, and `agy` CLI, then run the self-test.
+
+### Manual install
 1. **Install upstream Ponytail first** from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (provides `rules/AGENTS.md` and the `/ponytail*` skills).
 2. **Clone this companion plugin** into your Antigravity plugins directory:
 
