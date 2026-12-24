@@ -8,6 +8,7 @@
     "url": "https://github.com/othniel-Anthony"
   },
   "repository": "https://github.com/othniel-Anthony/ponytail-antigravity",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Open the Ponytail panel to check remaining quota and session usage",
     "Set my default Ponytail mode to full across all conversations",

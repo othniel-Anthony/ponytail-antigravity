@@ -73,5 +73,6 @@ node mcp/server.mjs --self-test
 ## Notes
 
 - `mcp/panel.html` bundles `@modelcontextprotocol/client` (MIT license notice preserved in the file).
+- `assets/logo.png` is reused from upstream [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT).
 - `agy usage --json` runs in a subprocess (8s timeout), so refreshing takes a couple seconds.
 - Everything stays local — no telemetry, no remote server, no hardcoded credentials or user paths.
