@@ -9,7 +9,7 @@ Adds a side-pane MCP panel, a companion `ponytail-panel` skill, and lightweight 
 ## What it adds
 
 - **Persistent default mode (`lite` / `full` / `ultra` / `off`):** saves `defaultMode` to `%APPDATA%\ponytail\config.json` (or `$XDG_CONFIG_HOME/ponytail/config.json` / `~/.config/ponytail/config.json`) and injects it on every `SessionStart`. (`PONYTAIL_DEFAULT_MODE` env var overrides the file.)
-- **Remaining Antigravity quota:** calls `agy usage --json` (cached 30s; bypassed on **Refresh**) and displays 5-hour and weekly quota bars with reset countdowns for Gemini and Claude/GPT model groups.
+- **Remaining Antigravity quota:** calls `agy usage --json` (cached 30s; auto-refreshes every minute while the panel is visible, bypassed on **Refresh**) and displays 5-hour and weekly quota bars with reset countdowns for Gemini and Claude/GPT model groups.
 - **This conversation usage:** tracks the active chat via `SessionStart` / `PreInvocation` hooks and summarizes turns, model calls, errors, token breakdown (in / cached / out), tool calls, and elapsed time from the local transcript.
 - **Claude Code ledger summary (optional):** reads CSV ledgers from `~/.config/ponytail/band/` and opens `board.html` if present.
 - **Command buttons:** one-click `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help` shortcuts when opened in a conversation side pane.
