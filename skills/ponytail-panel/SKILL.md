@@ -7,6 +7,8 @@ description: Companion skill for the Ponytail Panel Antigravity plugin. Use when
 
 Companion interface for [Ponytail](https://github.com/DietrichGebert/ponytail) in Google Antigravity.
 
+**Prerequisite:** Install upstream [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) first — this plugin does **not** include `rules/AGENTS.md` or the `/ponytail*` skills.
+
 ## Tools (MCP server: `panel`)
 
 - `open_panel` — Opens the side-pane UI with mode/command buttons, remaining quota, current conversation stats, and optional Claude Code ledger totals.

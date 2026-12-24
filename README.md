@@ -2,6 +2,8 @@
 
 Companion plugin for [Ponytail](https://github.com/DietrichGebert/ponytail) in **Google Antigravity**.
 
+> **Install Ponytail first:** This repo only includes the Antigravity UI panel, hooks, and the `ponytail-panel` skill — it does **not** include Ponytail's `rules/AGENTS.md` or `/ponytail*` skills. Install [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) first, then add this companion plugin.
+
 Adds a side-pane MCP panel, a companion `ponytail-panel` skill, and lightweight session hooks that work hand-in-hand with upstream Ponytail rules and slash commands — without modifying the upstream plugin.
 
 ## What it adds
@@ -22,7 +24,8 @@ Adds a side-pane MCP panel, a companion `ponytail-panel` skill, and lightweight 
 
 ## Install
 
-Clone into your Antigravity plugins directory:
+1. **Install upstream Ponytail first** from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (provides `rules/AGENTS.md` and the `/ponytail*` skills).
+2. **Clone this companion plugin** into your Antigravity plugins directory:
 
 - **Windows (PowerShell):**
   ```powershell
