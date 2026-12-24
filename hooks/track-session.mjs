@@ -1,4 +1,4 @@
-import { writeActiveSession } from '../mcp/config.mjs';
+import { buildPanelPrompt, markPanelPrompted, readMode, writeActiveSession } from '../mcp/config.mjs';
 
 let raw = '';
 let done = false;
@@ -6,16 +6,20 @@ let done = false;
 function finish() {
   if (done) return;
   done = true;
+  let injectSteps = [];
   try {
     const payload = JSON.parse(raw.replace(/^\uFEFF/, ''));
-    // Only record once per user turn to stay off the tool-call hot path.
+    // Only record/check once per user turn to stay off the tool-call hot path.
     if (payload?.invocationNum === 0) {
       writeActiveSession(payload);
+      if (markPanelPrompted(payload?.conversationId)) {
+        injectSteps = [{ systemMessage: { systemMessage: buildPanelPrompt(readMode()) } }];
+      }
     }
   } catch {
     // Fail open: never block model invocation.
   }
-  process.stdout.write('{"injectSteps":[],"terminationBehavior":""}\n');
+  process.stdout.write(JSON.stringify({ injectSteps, terminationBehavior: '' }) + '\n');
 }
 
 process.stdin.setEncoding('utf8');

@@ -87,6 +87,7 @@ export function writeActiveSession(info, sessionPath = getActiveSessionPath()) {
     return;
   }
   const next = {
+    ...(prev || {}),
     conversationId: info.conversationId || '',
     transcriptPath: info.transcriptPath || '',
     modelName: info.modelName || '',
@@ -96,5 +97,27 @@ export function writeActiveSession(info, sessionPath = getActiveSessionPath()) {
   const tmpPath = `${sessionPath}.${process.pid}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2) + '\n', 'utf8');
   fs.renameSync(tmpPath, sessionPath);
+}
+
+// Track which conversations were already asked to open the panel (bounded to last 100).
+export function markPanelPrompted(conversationId, sessionPath = getActiveSessionPath()) {
+  if (!conversationId) return false;
+  const prev = readActiveSession(sessionPath) || {};
+  const openedIds = Array.isArray(prev.openedIds) ? prev.openedIds : [];
+  if (openedIds.includes(conversationId)) return false;
+  const next = { ...prev, openedIds: [...openedIds, conversationId].slice(-100) };
+  fs.mkdirSync(path.dirname(sessionPath), { recursive: true });
+  const tmpPath = `${sessionPath}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpPath, sessionPath);
+  return true;
+}
+
+export function buildPanelPrompt(mode) {
+  const modeLine =
+    mode === 'off'
+      ? 'Saved Ponytail mode is off: ignore ponytail rules/AGENTS.md for this conversation unless the user turns ponytail back on.'
+      : `Saved Ponytail mode is ${mode}: apply ponytail ${mode} mode for this conversation.`;
+  return `${modeLine} At the start of this conversation, call the ponytail-antigravity_panel MCP tool open_panel once with {} so the Ponytail side-pane panel opens. Do not repeat it on later turns unless asked.`;
 }
 

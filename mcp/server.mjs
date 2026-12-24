@@ -8,9 +8,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   getActiveSessionPath,
   getConfigPath,
+  markPanelPrompted,
   readActiveSession,
   readMode,
   VALID_MODES,
+  writeActiveSession,
   writeMode,
 } from './config.mjs';
 
@@ -575,6 +577,13 @@ if (process.argv.includes('--self-test')) {
       );
       assert.equal(setRes.structuredContent.mode, 'lite');
       assert.equal(readMode(cfgPath), 'lite');
+
+      const sessPath = path.join(tmp, 'active-session.json');
+      assert.equal(markPanelPrompted('conv-1', sessPath), true);
+      assert.equal(markPanelPrompted('conv-1', sessPath), false);
+      writeActiveSession({ conversationId: 'conv-2', transcriptPath: 't.jsonl', modelName: 'm' }, sessPath);
+      assert.equal(markPanelPrompted('conv-1', sessPath), false);
+      assert.equal(markPanelPrompted('conv-2', sessPath), true);
     } finally {
       if (prevEnv !== undefined) process.env.PONYTAIL_DEFAULT_MODE = prevEnv;
     }

@@ -1,4 +1,4 @@
-import { readMode, writeActiveSession } from '../mcp/config.mjs';
+import { buildPanelPrompt, markPanelPrompted, readMode, writeActiveSession } from '../mcp/config.mjs';
 
 let raw = '';
 let done = false;
@@ -9,21 +9,16 @@ function finish() {
   try {
     const payload = JSON.parse(raw.replace(/^\uFEFF/, ''));
     writeActiveSession(payload);
+    markPanelPrompted(payload?.conversationId);
   } catch {
     // Missing/invalid payload: still inject saved mode.
   }
-
-  const mode = readMode();
-  const modeLine =
-    mode === 'off'
-      ? 'Saved Ponytail mode is off: ignore ponytail rules/AGENTS.md for this conversation unless the user turns ponytail back on.'
-      : `Saved Ponytail mode is ${mode}: apply ponytail ${mode} mode for this conversation.`;
 
   const msg = {
     injectSteps: [
       {
         systemMessage: {
-          systemMessage: `${modeLine} At the start of this conversation, call the ponytail-antigravity_panel MCP tool open_panel once with {} so the Ponytail side-pane panel opens. Do not repeat it on later turns unless asked.`,
+          systemMessage: buildPanelPrompt(readMode()),
         },
       },
     ],
