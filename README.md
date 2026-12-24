@@ -1,0 +1,69 @@
+# ponytail-antigravity
+
+Companion plugin for [Ponytail](https://github.com/DietrichGebert/ponytail) in **Google Antigravity**.
+
+Adds a side-pane MCP panel, a companion `ponytail-panel` skill, and lightweight session hooks that work hand-in-hand with upstream Ponytail rules and slash commands — without modifying the upstream plugin.
+
+## What it adds
+
+- **Persistent default mode (`lite` / `full` / `ultra` / `off`):** saves `defaultMode` to `%APPDATA%\ponytail\config.json` (or `$XDG_CONFIG_HOME/ponytail/config.json` / `~/.config/ponytail/config.json`) and injects it on every `SessionStart`. (`PONYTAIL_DEFAULT_MODE` env var overrides the file.)
+- **Remaining Antigravity quota:** calls `agy usage --json` (cached 30s; bypassed on **Refresh**) and displays 5-hour and weekly quota bars with reset countdowns for Gemini and Claude/GPT model groups.
+- **This conversation usage:** tracks the active chat via `SessionStart` / `PreInvocation` hooks and summarizes turns, model calls, errors, token breakdown (in / cached / out), tool calls, and elapsed time from the local transcript.
+- **Claude Code ledger summary (optional):** reads CSV ledgers from `~/.config/ponytail/band/` and opens `board.html` if present.
+- **Command buttons:** one-click `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help` shortcuts when opened in a conversation side pane.
+
+## Requirements
+
+- **Node.js** (runs the MCP server and hooks)
+- **Upstream Ponytail plugin** (provides `rules/AGENTS.md` and `/ponytail*` skills)
+- **Optional: Antigravity CLI (`agy`)** signed in with a user plan login (for remaining quota bars)
+  - Windows: `winget install --id Google.AntigravityCLI -e`
+  - Works out of the box if `agy` is on `PATH` or installed via WinGet. Not supported when authenticated with a raw Gemini API key.
+
+## Install
+
+Clone into your Antigravity plugins directory:
+
+- **Windows (PowerShell):**
+  ```powershell
+  git clone https://github.com/othniel-Anthony/ponytail-antigravity.git "$env:USERPROFILE\.gemini\config\plugins\ponytail-antigravity"
+  ```
+- **macOS / Linux:**
+  ```bash
+  git clone https://github.com/othniel-Anthony/ponytail-antigravity.git ~/.gemini/config/plugins/ponytail-antigravity
+  ```
+
+Restart Antigravity if the desktop UI cache hasn't picked up the new plugin directory yet.
+
+> **Note:** If you previously added custom `mcp/` or `hooks/` files directly inside your `ponytail` plugin folder, remove those edits to avoid duplicate panels or conflicting `SessionStart` hooks.
+
+## Files
+
+```text
+ponytail-antigravity/
+├── plugin.json
+├── mcp_config.json
+├── hooks.json
+├── hooks/
+│   ├── session-start.mjs
+│   └── track-session.mjs
+├── mcp/
+│   ├── config.mjs
+│   ├── server.mjs
+│   └── panel.html
+└── skills/
+    └── ponytail-panel/
+        └── SKILL.md
+```
+
+## Self-test
+
+```bash
+node mcp/server.mjs --self-test
+```
+
+## Notes
+
+- `mcp/panel.html` bundles `@modelcontextprotocol/client` (MIT license notice preserved in the file).
+- `agy usage --json` runs in a subprocess (8s timeout), so refreshing takes a couple seconds.
+- Everything stays local — no telemetry, no remote server, no hardcoded credentials or user paths.

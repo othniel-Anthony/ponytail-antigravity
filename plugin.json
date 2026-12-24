@@ -1,0 +1,16 @@
+{
+  "name": "ponytail-antigravity",
+  "displayName": "Ponytail Panel for Antigravity",
+  "version": "1.0.0",
+  "description": "Companion Antigravity plugin for Ponytail: side-pane UI with persistent default mode, live session stats, remaining quota via agy CLI, and Claude Code ledger summary.",
+  "author": {
+    "name": "othniel-Anthony",
+    "url": "https://github.com/othniel-Anthony"
+  },
+  "repository": "https://github.com/othniel-Anthony/ponytail-antigravity",
+  "suggestedPrompts": [
+    "Open the Ponytail panel to check remaining quota and session usage",
+    "Set my default Ponytail mode to full across all conversations",
+    "Refresh my Ponytail usage stats and ledger summary"
+  ]
+}
