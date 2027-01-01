@@ -8,6 +8,7 @@
     "url": "https://github.com/othniel-Anthony"
   },
   "repository": "https://github.com/othniel-Anthony/ponytail-antigravity",
+  "homepage": "https://othniel-anthony.github.io/ponytail-antigravity/",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Open the Ponytail panel to check remaining quota and session usage",
